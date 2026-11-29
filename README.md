@@ -77,36 +77,7 @@ Measured end-to-end on the SO-101 arm task `"pickup the block that you see"` (re
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart TB
-    CAM["📷 Overhead + Wrist Cameras"] --> PAR
-
-    subgraph PAR["Pre-Run Router (Parallel, ~3–7s)"]
-        direction LR
-        SAM["Meta SAM 3.1<br/>(Overhead Box + Centroid)"]
-        BG["Background Gemini<br/>(thinking_level: low)<br/>Visual Diff vs. Keyframe"]
-    end
-
-    DB[("🗄️ SQLite Memory DB<br/>rig_facts · calibrations<br/>episodes · playbooks")] <--> PAR
-    SAM --> HOMO["📐 2D Planar Homography<br/>pixel (u,v) → TCP [X, Y] mm"]
-    HOMO --> CLASS
-    BG --> CLASS
-
-    CLASS{"Scene Classifier<br/>+ Safety Guards"}
-    CLASS -->|no_change| LOW["Main Gemini · effort: LOW"]
-    CLASS -->|partial_change| MED["Main Gemini · effort: MEDIUM"]
-    CLASS -->|major_change / cold| HIGH["Main Gemini · effort: HIGH"]
-
-    LOW & MED & HIGH --> LOOP["🦾 SO-101 action_sequence"]
-    LOOP -->|"anomaly / missed grasp (<5°)"| ESC["⬆️ Auto-Escalate → HIGH"]
-    ESC --> LOOP
-
-    LOOP -->|"post-motion frame"| TURN["📡 Live Per-Turn Update<br/>(SAM 3.1 ∥ BG Gemini)"]
-    TURN -->|"factual delta + TCP XY"| LOOP
-
-    LOOP -->|"run finished"| DISTILL["🧬 Async Background Writer<br/>(0ms on critical path)<br/>Distills Facts, Playbooks & Anchors"]
-    DISTILL --> DB
-```
+![RUA robot harness architecture](./bacon.toml.webp)
 
 ### Adaptive Routing & Safety Rules
 
