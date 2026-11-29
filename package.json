@@ -1,0 +1,19 @@
+{
+  "name": "@hebbian/latency-reduction",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAM 3.1 (Meta Model API) + Gemini Background Memory DB + Pre-Run Scene Router for low-latency robot execution",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "cli": "tsx --conditions=development src/cli.ts",
+    "run": "tsx --conditions=development src/cli.ts run",
+    "calibrate": "tsx --conditions=development src/cli.ts calibrate",
+    "seed": "tsx --conditions=development src/cli.ts seed",
+    "memory": "tsx --conditions=development src/cli.ts memory",
+    "compare": "tsx --conditions=development src/cli.ts compare",
+    "sam": "tsx --conditions=development src/cli.ts sam"
+  }
+}

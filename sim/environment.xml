@@ -1,0 +1,30 @@
+<!-- MuJoCo environment for latency-reduction simulation:
+     SO-101 arm + warm wood-tone table + 30mm graspable wooden block (freejoint). -->
+<mujoco model="station">
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="160" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="floor" builtin="flat" rgb1="0.38 0.27 0.18" rgb2="0.34 0.24 0.16"
+      width="300" height="300"/>
+    <material name="floor" texture="floor" texuniform="true" texrepeat="5 5" reflectance="0.08"/>
+    <material name="wood_block" rgba="0.86 0.22 0.18 1" roughness="0.55" specular="0.15"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="floor" friction="1.0 0.02 0.005"/>
+
+    <!-- 30mm x 30mm x 30mm wooden cube (half-size = 0.015m), freejoint so gripper can grasp & lift it -->
+    <body name="wooden_block" pos="0.22 0.02 0.015">
+      <freejoint name="wooden_block_free"/>
+      <geom name="wooden_block_geom" type="box" size="0.015 0.015 0.015"
+            mass="0.025" material="wood_block"
+            friction="1.4 0.02 0.005" condim="4"/>
+    </body>
+  </worldbody>
+</mujoco>
